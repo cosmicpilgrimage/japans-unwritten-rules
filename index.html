@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BJX9NZY3BV"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-BJX9NZY3BV');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Japan's Unwritten Rules — A Quiz Dictionary by NIKO</title>
@@ -361,6 +369,25 @@ footer{background:var(--ink);color:#e9e2dc;padding-block:40px calc(40px + env(sa
   reveal.hidden=false;
  }));
 }
+</script>
+<script>
+/* GA4: Amazon button clicks (buy_click) */
+(function(){
+ var ASIN={
+  'B0GX6YBTVY':['vol1','kindle'],'B0HV1D6HG7':['vol1','paperback'],
+  'B0HPBCK6WY':['vol2','kindle'],'B0HV17JNTK':['vol2','paperback'],
+  'B0HV16MCP4':['vol3','kindle'],'B0HVWP2ZR7':['vol3','paperback'],
+  'B0HV1BQVKP':['vol4','kindle'],'B0HVX2J3HP':['vol4','paperback'],
+  'B0HVWQ53JX':['vol5','kindle'],'B0HVWRYXTV':['vol6','kindle']
+ };
+ document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href*="amazon."]');
+  if(!a||typeof gtag!=='function')return;
+  var m=a.href.match(/\/dp\/([A-Z0-9]{10})/),info=m&&ASIN[m[1]]||['unknown','unknown'];
+  var sec=a.closest('section');
+  gtag('event','buy_click',{book:'jur_'+info[0],edition:info[1],store:'amazon_com',link_section:sec&&sec.id||'',transport_type:'beacon'});
+ });
+})();
 </script>
 </body>
 </html>
